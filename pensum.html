@@ -11,7 +11,7 @@
   <style>
     :root {
       --azul: #4285F4;
-      --rojo: #FF0000;
+      --rojo: #ff2424;
       --azul-claro: #A4C2F4;
       --blanco: #ffffff;
       --negro: #333;
@@ -26,7 +26,7 @@
 
     .hero {
       background: var(--azul);
-      padding: 3em 1em;
+      padding: 1.5em 1em;
       text-align: center;
       color: var(--blanco);
     }
@@ -154,26 +154,19 @@
 
     button {
       background: var(--azul);
-      color: var(--blanco);display:none; 
-              flex-flow: column wrap;                   
-              justify-content: center;
-              align-items: center;
-              align-content: center;
-                padding:20%;
-                color:white;
-                font-size:14px;
+      color: var(--blanco);
+      flex-flow: column wrap;                   
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      padding:2%;
+      color:white;
+      font-size:14px;
       border: none;
       padding: 1em;
       border-radius: 6px;
       font-weight: bold;
-      cursor: pointer;display:none; 
-              flex-flow: column wrap;                   
-              justify-content: center;
-              align-items: center;
-              align-content: center;
-                padding:20%;
-                color:white;
-                font-size:14px;
+      cursor: pointer; 
       transition: background 0.3s ease;
     }
 
@@ -209,7 +202,7 @@
           </a></div>
       <div class="menu-icon" onclick="toggleMenu()">☰</div>
       <nav id="nav-menu" class="nav-menu">
-        <a href="https://englishprime.github.io/">Inicio</a>
+        <a href="index.html">Inicio</a>
         <a href="#curso">Curso</a>
         <a href="#beneficios">Beneficios</a>
         <a href="#examen">Examen</a>
@@ -218,26 +211,27 @@
     </div>
     <h1>Clases de Inglés Personalizadas</h1>
     <p>Online y presencial · adaptadas a tu ritmo</p>
-    <a href="#contacto" class="btn">Reserva tu clase de prueba</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdnznkVYL1uFaHaeQHmoy3f8UNZzfhbOdRP92PaMGUfUIBHGA/viewform?usp=header" class="btn">Reserva tu clase de prueba</a>
   </header>
 
   <section id="curso">
     <h2>¿Qué incluye el curso?</h2>
-    <ul class="lasventajas">
-      <li class="ventaja" style="background:var(--azul); ">
-        <span class="v1">Horarios flexibles</span>
-        <span class="v2">Encontraremos juntos el mejor momento de la semana que te funcione </span>
-      </li>
-       <li class="ventaja" style="background:var(--azul); ">
-        <span class="v1">Online y presencial</span>
-        <span class="v2">Las clases pueden ser presenciales, en Yaracuy, como Online atraves de Whatsapp, Meet o Discord</span>
-      </li>
-       <li class="ventaja" style="background:var(--azul); ">
-        <span class="v1">Atención personalizada</span>
-        <span class="v2">Consulta en cualquier momento y tu duda sera atendida lo mas pronto, posible. Mas que un profesor, soy tu EnglishBro</span>
-      </li>
-
-    </ul>
+    <center>
+      <ul class="lasventajas">
+        <li class="ventaja" style="background:var(--azul); ">
+          <span class="v1"><center>Horarios flexibles</center></span>
+          <span class="v2">Encontraremos juntos el mejor momento de la semana que te funcione </span>
+        </li>
+         <li class="ventaja" style="background:var(--azul); ">
+          <span class="v1"><center>Online y presencial</center></span>
+          <span class="v2">Las clases pueden ser presenciales, en Yaracuy, o en línea a través de WhatsApp, Meet o Discord</span>
+        </li>
+        <li class="ventaja" style="background:var(--azul); ">
+          <span class="v1"><center>Atención personalizada</center></span>
+          <span class="v2">Consulta en cualquier momento y tu duda será atendida lo más pronto posible. Más que un profesor, soy tu EnglishBro.</span>
+        </li>
+      </ul>
+    </center>
   </section>
   <style type="text/css">
   					#curso{
@@ -254,7 +248,7 @@
 						background-color: white;
 						padding-bottom: 0px;
 						margin-bottom:  0px;
-						
+
 		            }
 
 		        .ventaja{
@@ -265,8 +259,8 @@
 							align-content: center;
 		        	border-radius:50%; 
 		        	border:4px solid var(--azul-claro); 
-		        	width:20vw; 
-		        	height:20vw;
+		        	width:15vw; 
+		        	height:15vw;
 		        	
 		            }
 
@@ -283,7 +277,7 @@
                 justify-content: center;
                 align-items: center;
                 align-content: center;
-                padding:20%;
+                padding:10%;
                 color:white;
                 font-size:14px;
                 font-family:"Poppins";                                   
@@ -294,6 +288,28 @@
               }
               .ventaja:hover > .v1{display:none;}
               .ventaja:hover > .v2{display:flex;}
+
+              @media (max-width: 1100px)
+               {
+                .v1{
+                  font-size: 14px;
+                  text-shadow:2px 1px 3px black;
+                }
+                .v2{
+                    font-size: 10px;
+                }
+}
+
+               @media (max-width: 768px) 
+              
+               {
+                .v1{
+                  font-size: 12px;
+                  text-shadow:1px 0.5px 1.5px black;
+                }
+                .ventaja:hover > .v1{display:flex;}
+                .ventaja:hover > .v2{display:none;}
+}
 
   </style>
 
@@ -312,14 +328,15 @@
     </div>
   </section>
 
+
   <section id="beneficios">
     <h2>¿Por qué elegir este curso?</h2>    
       <div class="beneficio" id="ben1">Metodología comunicativa</div>
-      <div class="losbeneficios" id="ben1_cont"><p>Atencion personalizada y constante. Contaras con un coach o englishBro que te acompana en tu camino a conseguir tu prime</p></div>
+      <div class="losbeneficios" id="ben1_cont"><p>Atención personalizada y constante. Contarás con un coach o englishBro que te acompaña en tu camino a conseguir tu prime</p></div>
       <div class="beneficio" id="ben2">Recursos visuales y prácticos</div>
-      <div class="losbeneficios" id="ben2_cont"><p>A tus disposion habran guias, presentaciones individuales para cada clase y videos e infografias</p></div>
+      <div class="losbeneficios" id="ben2_cont"><p>A tu disposición habrá guías, presentaciones individuales para cada clase y videos e infografías</p></div>
       <div class="beneficio" id="ben3">Seguimiento real de tu progreso</div>
-      <div class="losbeneficios" id="ben3_cont"><p>Contaras con un plan real de seguimiento personalizado pero basado en la ciencia que avala el estudio, la memorizacion y el descanso</p></div>
+      <div class="losbeneficios" id="ben3_cont"><p>Contarás con un plan real de seguimiento personalizado pero basado en la ciencia que avala el estudio, la memorización y el descanso</p></div>
 <script> 
 $(document).ready(function(){             
            $("#ben1").click(function(){ $("#ben1_cont").slideToggle("fast"); });  
@@ -349,7 +366,7 @@ $(document).ready(function(){
       color:white;
       border-top-right-radius:15px;
 		            }
-    .beneficio::before {content:'► ' ;color:white;text-shadow: 1px 0.5px 0.5px white: margin-right:2px;}
+    .beneficio::before {content:'► ' ;color:white;text-shadow: 1px 0.5px 0.5px white; margin-right:2px;}
 
 		.losbeneficios {
         display:none;	
@@ -371,19 +388,26 @@ $(document).ready(function(){
         align-content: center;
         padding-bottom: 5%;
       }
-      .btn-nivel, .btn-nivel a{
+      .btn-nivel{
         width: 30%;
         color:white;
-        text-decoration: red underline overline;
+        text-align: center;
+  box-sizing: border-box;
       }
   </style>
   <section id="examen" class="examen">
+    <script src="https://forms.app/cdn/embed.js" type="text/javascript" async defer onload="new formsapp('68ec4a9aa9271200029874fd', 'popup', {'overlay':'rgba(45,45,45,0.5)','button':{'color':'#ff2424','text':'Prueba nivel 1'},'width':'800px','height':'600px','openingAnimation':{'entrance':'animate__fadeIn','exit':'animate__fadeOut'}}, 'https://33bpmu25.forms.app');"></script>
+
+
     <h2>Examen Introductorio</h2>
     <center id="lvl-btns">
-      <button class="btn-nivel"><a href="https://docs.google.com/forms/d/e/1FAIpQLSf3oglHsomja-JC_m_YIoMdnDDlmPYV2PaYWGRhnjV86xIQig/viewform?usp=header">Nivel 1</a></button>
-      <button class="btn-nivel"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRJiTTuPWDzJunGpcBitVo7ArnPPUAI7tdB-Qc07rmZ61yVA/viewform?usp=header">Nivel 2</a></button>
-      <button class="btn-nivel"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRJiTTuPWDzJunGpcBitVo7ArnPPUAI7tdB-Qc07rmZ61yVA/viewform?usp=header">Nivel 3</a></button>
+      <a class="btn btn-nivel" href="https://docs.google.com/forms/d/e/1FAIpQLSf3oglHsomja-JC_m_YIoMdnDDlmPYV2PaYWGRhnjV86xIQig/viewform?usp=header">Nivel 1</a>
+<a class="btn btn-nivel" href="https://docs.google.com/forms/d/e/1FAIpQLSeRJiTTuPWDzJunGpcBitVo7ArnPPUAI7tdB-Qc07rmZ61yVA/viewform?usp=header">Nivel 2</a>
+<span class="btn btn-nivel" style="opacity:.5">Nivel 3 (pronto)</span>
     </center>
+    <button formsappId="68ec4a9aa9271200029874fd"></button>
+
+    
 
     <p>Completa este test rápido para identificar tu nivel:</p>
     <form id="examen-form">
@@ -393,20 +417,17 @@ $(document).ready(function(){
       <input type="text" name="q2" required />
       <label>3. Traduce: "She doesn't like coffee"</label>
       <input type="text" name="q3" required />
-      <button type="submit">Enviar respuestas</button>
+      <button type="submit">Enviar por WhatsApp</button>
     </form>
+    <h2 id="contacto">Ponte en contacto</h2>
+<p><a class="btn" href="https://wa.me/584126216661">Escribe al WhatsApp</a></p>
   </section>
 
-  <section id="contacto" class="contacto">
-    <h2>¿Listo para empezar?</h2>
-    <form id="formulario">
-      <input type="text" placeholder="Tu nombre" required />
-      <input type="email" placeholder="Tu correo" required />
-      <textarea placeholder="Mensaje o consulta" required></textarea>
-      <button> <a href="https://wa.me/584126216661" target="_blank">O contáctame por WhatsApp</a></button>
-    </form>
+  
+  
+<script src="https://forms.app/cdn/embed.js" type="text/javascript" async defer onload="new formsapp('68eee72da927120002a0355b', 'sidetab', {'button':{'color':'#ff2424','text':'Empecemos!'},'align':{'horizontal':'center','vertical':'bottom'},'width':'400px','height':'500px'}, 'https://33bpmu25.forms.app');"></script>
    
-  </section>
+  
 
   <footer>
     <p>© 2025 Curso de Inglés · Guama, Yaracuy · Métodos de pago: efectivo, transferencia, Zelle</p>
@@ -417,16 +438,16 @@ $(document).ready(function(){
       document.getElementById('nav-menu').classList.toggle('show');
     }
 
-    document.getElementById('formulario').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert('¡Gracias! Te contactaré pronto ✉️');
-    });
-
-    document.getElementById('examen-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert('¡Examen enviado! Lo revisaré y te diré tu nivel 📊');
-    });
-  </script>
+    document.getElementById('examen-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  const texto = 'Test rápido English Prime' +
+    '\n1. ' + f.get('q1') +
+    '\n2. ' + f.get('q2') +
+    '\n3. ' + f.get('q3');
+  window.location.href = 'https://wa.me/584126216661?text=' + encodeURIComponent(texto);
+});
+</script>
 </body>
 </html>
 
