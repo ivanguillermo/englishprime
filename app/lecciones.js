@@ -1,58 +1,84 @@
 // Cada lección es una lista de pantallas. Para crear otra, agrega su número con sus pantallas.
 const decir = (t, etiqueta) => `<button class="b" data-say="${esc(t)}">🔊 ${esc(etiqueta || t)}</button>`;
-const PALABRAS_1 = {
-  'Alfabeto y sonidos': ['cat', 'rain', 'tall', 'real', 'piano', 'radio', 'hotel', 'audio', 'letter', 'spell'],
-  'Presentación': ['name', 'I', 'you', 'my', 'your', 'am', 'is', 'man', 'woman', 'nice to meet you'],
-  'Saludos': ['hello', 'good morning', 'good afternoon', 'good evening', 'how are you?', 'fine', 'thank you', 'welcome', 'goodbye', 'see you later']
-};
-const DIALOGO_1 = [
-  ['Indira', 'Good morning! Welcome.'], ['Eduardo', 'Good morning. Thank you.'],
-  ['Indira', 'My name is Indira. What is your name?'], ['Eduardo', 'My name is Eduardo. Nice to meet you.'],
-  ['Indira', 'Nice to meet you too.'], ['Adolf', 'Hello. I am Adolf.'], ['Eduardo', 'Hi, Adolf. How are you?'],
-  ['Adolf', 'I am fine, thank you.'], ['Indira', 'See you later!'], ['Eduardo', 'Bye!']
-];
-// [antes, después, respuesta, opciones]
-const COMPLETAR_1 = [
-  ['Good', '! (saludo en la mañana)', 'morning', ['night', 'morning', 'later']],
-  ['My name', 'Indira.', 'is', ['am', 'is', 'are']],
-  ['How', 'you?', 'are', ['is', 'am', 'are']],
-  ['I', 'fine, thank you.', 'am', ['am', 'is', 'are']],
-  ['Adolf is a', '.', 'man', ['woman', 'man', 'girl']],
-  ['Nice to', 'you.', 'meet', ['meet', 'see later', 'thank']],
-  ['See you', '!', 'later', ['good', 'later', 'welcome']]
-];
-const LECCIONES = {
-  1: [
-    () => `<h2>Objetivo 1: Welcome</h2><p>Aprenderás a saludar, presentarte y reconocer los primeros sonidos del inglés.</p>`,
-    () => `<img src="img/eduardo.png" alt="Eduardo" style="display:block;max-width:70%;margin:auto" onerror="this.remove()">
-      <h2>HELLO, MY NAME IS EDUARDO</h2>${decir('Hello, my name is Eduardo', 'Escuchar')}
-      <p>En esta lección vamos a aprender estos tres temas:</p><ol><li>Alfabeto</li><li>Presentación personal</li><li>Saludos</li></ol>`,
-    () => `<h3>Antes de empezar</h3><p>1. Escribe 5 palabras en inglés que ya conozcas.</p>
-      ${[1, 2, 3, 4, 5].map(i => `<input data-campo="p${i}" placeholder="Palabra ${i}" style="width:100%;padding:8px;margin-bottom:6px">`).join('')}
-      <p>2. ¿Sabes saludar y decir tu nombre? Inténtalo.</p><textarea data-campo="saludo" rows="3" style="width:100%"></textarea>
-      <p>3. Lee en voz alta y luego escucha:</p>${['piano', 'radio', 'hotel', 'chocolate'].map(w => decir(w)).join('')}`,
-    () => `<h3>Episodio 1: Llegando al Congreso</h3><p>Escucha cada línea y repítela.</p>` + DIALOGO_1.map(([quien, frase]) =>
-      `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
-        <img src="img/${quien.toLowerCase()}.png" alt="" width="44" height="44" style="border-radius:50%;object-fit:cover" onerror="this.remove()">
-        <div style="flex:1"><b style="color:var(--azul)">${quien}</b><br>${esc(frase)}</div>
-        <button class="b" data-say="${esc(frase)}" aria-label="Escuchar">🔊</button></div>`).join(''),
-    () => `<h3>Gramática</h3>
-      <h4>1. Preguntar cómo está alguien</h4><p><b>How + are + sujeto?</b><br>How are you? (¿Cómo estás?)<br>I am fine, thank you.</p>
-      <h4>2. Decir tu nombre</h4><p><b>Sujeto + is + nombre</b><br>My name is Indira.<br>What is your name?</p>
-      <h4>3. Decir quién es</h4><p><b>Sujeto + am / is / are + complemento</b><br>I am Adolf. · You are welcome. · Adolf is a man. · Indira is a woman.</p>
-      <p><i>I</i> va con <b>am</b>; <i>he, she, it</i> con <b>is</b>; <i>you, we, they</i> con <b>are</b>.</p>`,
-    () => `<h3>Completa</h3>` + COMPLETAR_1.map(([antes, despues, , opciones], i) =>
-      `<p>${i + 1}. ${antes} <select data-campo="c${i}"><option value="">…</option>${opciones.map(o => `<option>${o}</option>`).join('')}</select> ${despues}</p>`).join('') +
-      `<button class="b" data-revisar>Revisar</button><p id="nota" aria-live="polite"></p>`,
-    () => `<h3>8 palabras con imagen</h3><p>Mira, escucha y repite.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">` +
-      ['man', 'woman', 'boy', 'girl', 'morning', 'afternoon', 'evening', 'night'].map(w =>
-        `<div style="text-align:center"><img src="img/examples/${w}.png" alt="${w}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px" onerror="this.remove()"><br>${decir(w)}</div>`).join('') + '</div>',
-    () => `<h3>Tus 30 palabras</h3><p>Toca para escuchar y repite.</p>` +
-      Object.entries(PALABRAS_1).map(([t, l]) => `<h4>${t}</h4>${l.map(w => decir(w)).join('')}`).join('') +
-      `<p>¿Ya las practicaste?</p>${btnVisto('objetivo', 1)}`
-  ]
+// Las lecciones se leen de la hoja de Google (pestañas Pantallas, Dialogos, Gramatica, Completar, Oraciones y Palabras)
+let hechas = [], sopa = [], inicio = null, SOPA = [], COMPLETAR = [], ORACIONES = [];
+const img = (src, estilo) => /^(https:\/\/|img\/)/.test(src) ? `<img src="${esc(src)}" alt="" style="${estilo}" onerror="this.remove()">` : '';
+const lineas = t => esc(t).replace(/\n/g, '<br>');
+const mezclar = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+const TIPOS = {
+  texto: p => '',
+  preguntas: () => [1, 2, 3, 4, 5].map(i => `<input data-campo="p${i}" placeholder="Palabra ${i}" style="width:100%;padding:8px;margin-bottom:6px">`).join('') +
+    '<p>Tu saludo:</p><textarea data-campo="saludo" rows="3" style="width:100%"></textarea>',
+  dialogo: (p, de) => de('Dialogos').map(r => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+    ${img('img/' + String(r.personaje).toLowerCase() + '.png', 'width:44px;height:44px;border-radius:50%;object-fit:cover')}
+    <div style="flex:1"><b style="color:var(--azul)">${esc(r.personaje)}</b><br>${esc(r.frase)}</div><button class="b" data-say="${esc(r.frase)}">🔊</button></div>`).join(''),
+  gramatica: (p, de) => de('Gramatica').map(r => `<h4>${esc(r.titulo)}</h4><p><b>${esc(r.formula)}</b><br>${lineas(r.ejemplos)}</p>`).join(''),
+  completar: (p, de) => {
+    COMPLETAR = de('Completar');
+    return COMPLETAR.map((c, i) => `<p>${i + 1}. ${esc(c.antes)} <select data-campo="c${i}"><option value="">…</option>${mezclar(String(c.opciones).split(';')).map(o => `<option>${esc(o.trim())}</option>`).join('')}</select> ${esc(c.despues)}</p>`).join('') +
+      '<button class="b" data-revisar>Revisar</button><p id="nota" aria-live="polite"></p>';
+  },
+  imagenes: (p, de) => '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + de('Palabras').filter(w => w.imagen).map(w =>
+    `<div style="text-align:center">${img(w.imagen, 'width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px')}<br>${decir(w.palabra)}</div>`).join('') + '</div>',
+  ordenar: (p, de) => {
+    ORACIONES = de('Oraciones').map(r => String(r.oracion).trim().split(/\s+/));
+    hechas = ORACIONES.map(() => []);
+    return '<p>Toca las palabras en orden.</p>' + ORACIONES.map((o, i) => `<div style="margin-bottom:14px">${mezclar(o).map(w => `<button class="b" data-ficha="${i}">${esc(w)}</button>`).join('')}
+      <p id="or${i}" style="min-height:1.3em;font-weight:700"></p><button class="b" data-borrar="${i}">Borrar</button></div>`).join('');
+  },
+  sopa: (p, de) => {
+    SOPA = de('Palabras').filter(w => String(w.sopa).toLowerCase() === 'si').map(w => String(w.palabra).toUpperCase())
+      .filter(w => /^[A-Z]{2,10}$/.test(w)).sort((a, b) => b.length - a.length);
+    crearSopa();
+    return `<p>Toca la primera y la última letra de cada palabra.</p><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px">${sopa.flat().map((l, i) =>
+      `<button data-celda="${i}" style="aspect-ratio:1;padding:0;border:1px solid var(--claro);border-radius:4px;background:#fff;color:var(--negro);font-weight:700">${l}</button>`).join('')}</div>
+      <p>${SOPA.map(w => `<span id="w-${w}" style="margin-right:10px">${w}</span>`).join(' ')}</p>`;
+  },
+  palabras: (p, de) => {
+    const g = {};
+    de('Palabras').filter(w => w.grupo).forEach(w => (g[w.grupo] = g[w.grupo] || []).push(w.palabra));
+    return Object.entries(g).map(([t, l]) => `<h4>${esc(t)}</h4>${l.map(w => decir(w)).join('')}`).join('');
+  },
+  resumen: () => btnVisto('objetivo', leccion)
 };
 
+// LECCIONES[n] arma las pantallas de la lección n con las filas de la hoja
+const LECCIONES = new Proxy({}, { get: (_, n) => {
+  const de = tabla => ((D.contenido || {})[tabla] || []).filter(f => f.leccion == n);
+  const filas = de('Pantallas').filter(p => TIPOS[p.tipo]);
+  if (!filas.length) return undefined;
+  return filas.map(p => () => `<h3>${esc(p.titulo)}</h3>${img(p.imagen, 'display:block;max-width:70%;margin:auto')}
+    ${p.texto ? `<p>${lineas(p.texto)}</p>` : ''}${p.audio ? decir(p.audio, 'Escuchar') : ''}${TIPOS[p.tipo](p, de)}`);
+} });
+
+function crearSopa() {
+  sopa = Array.from({ length: 10 }, () => Array(10).fill(''));
+  inicio = null;
+  for (const w of SOPA) {
+    for (let t = 0; t < 500; t++) {
+      const v = Math.random() < 0.5, f = Math.floor(Math.random() * (v ? 11 - w.length : 10)), c = Math.floor(Math.random() * (v ? 10 : 11 - w.length));
+      const pos = [...w].map((l, i) => [f + (v ? i : 0), c + (v ? 0 : i), l]);
+      if (pos.every(([y, x, l]) => !sopa[y][x] || sopa[y][x] === l)) { pos.forEach(([y, x, l]) => sopa[y][x] = l); break; }
+    }
+  }
+  sopa = sopa.map(r => r.map(l => l || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 26)]));
+}
+function tocarCelda(b) {
+  const i = Number(b.dataset.celda);
+  if (inicio === null) { inicio = i; b.style.outline = '3px solid var(--rojo)'; return; }
+  const a = inicio, celdas = document.querySelectorAll('[data-celda]');
+  celdas[a].style.outline = ''; inicio = null;
+  const df = Math.floor(i / 10) - Math.floor(a / 10), dc = i % 10 - a % 10;
+  if (df && dc) return;
+  const paso = df ? 10 * Math.sign(df) : Math.sign(dc), n = Math.abs(df || dc);
+  const ids = Array.from({ length: n + 1 }, (_, k) => a + k * paso);
+  const texto = ids.map(k => celdas[k].textContent).join('');
+  const w = SOPA.find(w => w === texto || w === [...texto].reverse().join(''));
+  if (!w) return;
+  ids.forEach(k => celdas[k].style.background = 'var(--claro)');
+  $('w-' + w).style.textDecoration = 'line-through';
+}
 let leccion = 0, paso = 0, respuestas = {};
 function verPaso() {
   const pasos = LECCIONES[leccion];
@@ -67,14 +93,26 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.leccion) { leccion = Number(b.dataset.leccion); paso = 0; verPaso(); }
   if (b.dataset.paso) { paso += Number(b.dataset.paso); if (paso < 0) render(); else verPaso(); }
+  if (b.dataset.celda) tocarCelda(b);
+  if (b.dataset.ficha) {
+    const i = Number(b.dataset.ficha);
+    hechas[i].push(b.textContent); b.disabled = true; b.style.opacity = 0.4;
+    const frase = hechas[i].join(' '), completa = hechas[i].length === ORACIONES[i].length;
+    $('or' + i).textContent = frase + (completa ? (frase === ORACIONES[i].join(' ') ? ' ✅' : ' ❌ Borra e inténtalo otra vez') : '');
+  }
+  if (b.dataset.borrar) {
+    const i = Number(b.dataset.borrar);
+    hechas[i] = []; $('or' + i).textContent = '';
+    document.querySelectorAll(`[data-ficha="${i}"]`).forEach(x => { x.disabled = false; x.style.opacity = 1; });
+  }
   if ('revisar' in b.dataset) {
     let ok = 0;
-    COMPLETAR_1.forEach((c, i) => {
-      const sel = document.querySelector(`[data-campo="c${i}"]`), bien = sel.value === c[2];
+    COMPLETAR.forEach((c, i) => {
+      const sel = document.querySelector(`[data-campo="c${i}"]`), bien = sel.value === String(c.correcta).trim();
       if (bien) ok++;
       sel.style.border = '2px solid ' + (bien ? 'green' : 'var(--rojo)');
     });
-    $('nota').textContent = `${ok} de ${COMPLETAR_1.length} correctas.` + (ok < COMPLETAR_1.length ? ' Corrige las rojas y revisa otra vez.' : ' ¡Muy bien!');
+    $('nota').textContent = `${ok} de ${COMPLETAR.length} correctas.` + (ok < COMPLETAR.length ? ' Corrige las rojas y revisa otra vez.' : ' ¡Muy bien!');
   }
   if (b.dataset.say && window.speechSynthesis) {
     speechSynthesis.cancel();
