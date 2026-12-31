@@ -13,11 +13,11 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--blanco)
 nav button{flex:1;border:0;background:none;padding:16px 2px;color:var(--negro)}nav button.on{color:var(--rojo);font-weight:700}
 #msg{color:var(--rojo);text-align:center}
 </style></head><body>
-<header><b>ENGLISH PRIME</b><br><small id="sub">A tu ritmo, a tu necesidad</small></header>
+<header><img src="img/logo.png" alt="" height="36" style="float:right" onerror="this.remove()"><b>ENGLISH PRIME</b><br><small id="sub">A tu ritmo, a tu necesidad</small></header>
 <main><div id="login" class="c"><p>Entra con la cuenta de Google que registraste en el curso.</p><div id="gbtn"></div></div>
 <p id="msg"></p><div id="view"></div></main><nav id="nav" hidden></nav>
+<script src="config.js"></script>
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbywrxFt_etuztkDfwlFLNbs41n5BUUr1004xqIx3jX_kDioYqmFTk0DlaWZ5kLqSDECaw/exec';
 const CLIENT_ID = '205229444634-rrrplb3vigmcr9gs2elcnc8hbiv8fd14.apps.googleusercontent.com';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -63,7 +63,7 @@ const vistas = {
 function objetivo(o) {
   const libre = o.n <= D.alumno.objetivo;
   return `<div class="c ${libre ? '' : 'off'}"><h3>${libre ? '' : '🔒 '}Objetivo ${esc(o.n)}</h3><p>${esc(o.temas)}</p><p><i>${esc(o.oracion)}</i></p>` +
-    (libre ? link(o.enlace, 'Abrir lección') + btnVisto('objetivo', o.n) : '') + '</div>';
+    (libre ? (LECCIONES[o.n] ? `<button class="b" data-leccion="${o.n}">Empezar lección</button>` : '') + link(o.enlace, 'Ver diapositivas') + btnVisto('objetivo', o.n) : '') + '</div>';
 }
 function render() {
   const tabs = [['inicio', 'Inicio'], ['curso', 'Curso'], ['videos', 'Videos'], ['examenes', 'Exámenes']]
@@ -91,5 +91,6 @@ window.onload = () => {
   if (token) load({ accion: 'datos', token });
 };
 </script>
+<script src="lecciones.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body></html>
