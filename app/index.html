@@ -66,8 +66,8 @@ function objetivo(o) {
     (libre ? (LECCIONES[o.n] ? `<button class="b" data-leccion="${o.n}">Empezar lección</button>` : '') + link(o.enlace, 'Ver diapositivas') + btnVisto('objetivo', o.n) : '') + '</div>';
 }
 function render() {
-  const tabs = [['inicio', 'Inicio'], ['curso', 'Curso'], ['videos', 'Videos'], ['examenes', 'Exámenes']]
-    .filter(t => t[0] === 'inicio' || estado(t[0]) === 'activo');
+  const tabs = [['inicio', 'Inicio'], ['curso', 'Curso'], ['practicar', 'Practicar'], ['videos', 'Videos'], ['examenes', 'Exámenes']]
+    .filter(t => t[0] === 'inicio' || estado(t[0]) === 'activo' || (t[0] === 'practicar' && (estado('leitner') === 'activo' || estado('kims') === 'activo')));
   $('nav').innerHTML = tabs.map(t => `<button data-tab="${t[0]}" class="${t[0] === tab ? 'on' : ''}">${t[1]}</button>`).join('') + '<button data-salir>Salir</button>';
   $('view').innerHTML = vistas[tab]();
 }
@@ -92,5 +92,6 @@ window.onload = () => {
 };
 </script>
 <script src="lecciones.js"></script>
+<script src="juegos.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body></html>
