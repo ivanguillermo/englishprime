@@ -120,3 +120,4 @@ document.addEventListener('click', e => {
     u.lang = 'en-US'; u.rate = 0.8; speechSynthesis.speak(u);
   }
 });
+
